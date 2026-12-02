@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Avaliação de Perfil – CRV Industrial</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: uma coluna estreita, uma etapa por tela, barra de progresso fixa no topo — pensada para o celular */
+:root{
+  --azul:#1d4e9e; --azul-esc:#143a78; --azul-claro:#e8eef8;
+  --cana:#5f8f2e; --fundo:#f5f7fa; --texto:#1b2433; --suave:#5b6678; --linha:#d9dfe8; --branco:#fff; --erro:#b3261e;
+  --f-tit:"Archivo",system-ui,sans-serif; --f-txt:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--fundo);color:var(--texto);font:16px/1.55 var(--f-txt);padding-bottom:env(safe-area-inset-bottom,0px)}
+.topo{position:sticky;top:0;z-index:5;background:var(--azul);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
+.topo-in{max-width:640px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.marca{font:800 15px/1 var(--f-tit);letter-spacing:.04em;border:2px solid #fff;border-radius:6px;padding:6px 9px}
+.marca small{display:block;font:500 9px/1.2 var(--f-txt);letter-spacing:.02em;margin-top:2px;opacity:.85}
+.etapa-txt{font-size:13px;opacity:.9;text-align:right}
+.barra{height:4px;background:rgba(255,255,255,.25);margin-top:10px;border-radius:2px;max-width:640px;margin-inline:auto}
+.barra i{display:block;height:100%;background:#fff;border-radius:2px;width:0;transition:width .3s}
+main{max-width:640px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+h1{font:800 clamp(24px,6vw,32px)/1.15 var(--f-tit);margin:0 0 8px;text-wrap:balance}
+h2{font:600 20px/1.3 var(--f-tit);margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--suave);margin:0 0 20px}
+.cartao{background:var(--branco);border:1px solid var(--linha);border-radius:12px;padding:20px}
+.lista-reg{padding-left:20px;margin:12px 0}
+.lista-reg li{margin:6px 0}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:inherit;padding:12px;border:1px solid var(--linha);border-radius:8px;background:#fff;color:var(--texto)}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--azul);outline-offset:1px;border-color:var(--azul)}
+.linha2{display:grid;grid-template-columns:1fr 90px;gap:12px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--suave)}
+.check input{margin-top:4px;width:18px;height:18px;flex:none}
+.acoes{display:flex;gap:12px;margin-top:24px}
+button{font:600 16px var(--f-txt);border-radius:10px;padding:14px 18px;cursor:pointer;border:0}
+.prim{background:var(--azul);color:#fff;flex:1}
+.prim:disabled{opacity:.45;cursor:not-allowed}
+.sec{background:transparent;color:var(--azul);border:1px solid var(--linha)}
+button:focus-visible{outline:3px solid var(--cana);outline-offset:2px}
+.erro{color:var(--erro);font-size:14px;margin-top:10px}
+/* DISC */
+.disc-cab{display:grid;grid-template-columns:1fr 64px 64px;gap:6px;font-size:12px;font-weight:600;color:var(--suave);text-transform:uppercase;letter-spacing:.04em;padding:0 4px 6px;text-align:center}
+.disc-cab span:first-child{text-align:left}
+.disc-l{display:grid;grid-template-columns:1fr 64px 64px;gap:6px;align-items:center;border:1px solid var(--linha);border-radius:10px;padding:8px 4px 8px 14px;margin-bottom:8px;background:#fff}
+.disc-l .pal{font-weight:600}
+.op{width:44px;height:44px;margin:0 auto;border-radius:50%;border:2px solid var(--linha);background:#fff;display:grid;place-items:center;padding:0;font-size:18px;color:transparent}
+.op.mais.on{background:var(--cana);border-color:var(--cana);color:#fff}
+.op.menos.on{background:var(--suave);border-color:var(--suave);color:#fff}
+.dica{font-size:14px;color:var(--suave);background:var(--azul-claro);border-radius:8px;padding:10px 12px;margin-bottom:16px}
+/* Animais */
+.alt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--linha);border-radius:10px;padding:14px 16px;margin-bottom:10px;font:500 16px/1.4 var(--f-txt);color:var(--texto)}
+.alt.on{border:2px solid var(--azul);background:var(--azul-claro);padding:13px 15px}
+.perg{margin-bottom:20px}
+.perg label{font-weight:600}
+.num{color:var(--azul);font-family:var(--f-tit)}
+.fim{text-align:center;padding:40px 8px}
+.selo{width:72px;height:72px;border-radius:50%;background:var(--cana);color:#fff;display:grid;place-items:center;font-size:36px;margin:0 auto 16px}
+.vagas a{display:block;padding:14px 16px;border:1px solid var(--linha);border-radius:10px;margin-bottom:10px;background:#fff;color:var(--azul);font-weight:600;text-decoration:none}
+.vagas small{display:block;color:var(--suave);font-weight:400}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:380px){.disc-cab,.disc-l{grid-template-columns:1fr 52px 52px}.op{width:40px;height:40px}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="topo-in">
+    <div class="marca">CRV INDUSTRIAL<small>Açúcar, Etanol e Energia</small></div>
+    <div class="etapa-txt" id="etapaTxt">Avaliação de Perfil</div>
+  </div>
+  <div class="barra"><i id="barra"></i></div>
+</header>
+<main id="app"><p class="sub">Carregando…</p></main>
+
+<script>
+const SUPABASE_URL = "https://czyvbqxwkviccdfzuouk.supabase.co";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN6eXZicXh3a3ZpY2NkZnp1b3VrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI1OTI2MDcsImV4cCI6MjEwODE2ODYwN30.csmtEmQ2n_bOgniw_URXkq3D5gc53lg-wLHsnuB28ig";
+const H = {apikey:SUPABASE_KEY, Authorization:"Bearer "+SUPABASE_KEY, "Content-Type":"application/json"};
+
+/* ---------- Testes (itens próprios da CRV) ---------- */
+// DISC: cada grupo tem 4 palavras, uma por fator. O candidato marca a que MAIS e a que MENOS o descreve.
+const DISC = [
+  [["Decidido","D"],["Comunicativo","I"],["Paciente","S"],["Cuidadoso","C"]],
+  [["Preciso","C"],["Direto","D"],["Animado","I"],["Calmo","S"]],
+  [["Leal","S"],["Organizado","C"],["Competitivo","D"],["Persuasivo","I"]],
+  [["Otimista","I"],["Colaborativo","S"],["Analítico","C"],["Ousado","D"]],
+  [["Firme","D"],["Detalhista","C"],["Sociável","I"],["Prestativo","S"]],
+  [["Tranquilo","S"],["Determinado","D"],["Criterioso","C"],["Inspirador","I"]],
+  [["Entusiasmado","I"],["Disciplinado","C"],["Constante","S"],["Exigente","D"]],
+  [["Segue regras","C"],["Bom ouvinte","S"],["Assume riscos","D"],["Expressivo","I"]],
+  [["Independente","D"],["Conciliador","S"],["Espontâneo","I"],["Cauteloso","C"]],
+  [["Carismático","I"],["Focado em resultado","D"],["Perfeccionista","C"],["Confiável","S"]],
+  [["Lógico","C"],["Estável","S"],["Influente","I"],["Rápido","D"]],
+  [["Compreensivo","S"],["Divertido","I"],["Metódico","C"],["Líder por natureza","D"]]
+];
+// 4 Animais: T=Tubarão (ação/resultado) G=Gato (pessoas/harmonia) L=Lobo (organização/regras) A=Águia (ideias/futuro)
+const ANIMAIS = [
+  ["Em um trabalho novo, o que você faz primeiro?",[["Estudo as etapas e monto um cronograma.","L"],["Defino a meta e começo logo.","T"],["Imagino formas diferentes de fazer.","A"],["Reúno a equipe e ouço todos.","G"]]],
+  ["O que mais te incomoda no dia a dia de trabalho?",[["Clima pesado e conflito entre as pessoas.","G"],["Rotina repetitiva, sem espaço para ideias.","A"],["Lentidão e falta de decisão.","T"],["Desorganização e falta de padrão.","L"]]],
+  ["Como os colegas costumam te descrever?",[["Prático e objetivo.","T"],["Responsável e organizado.","L"],["Amigo e acolhedor.","G"],["Criativo e visionário.","A"]]],
+  ["Surge um problema urgente na operação. Você:",[["Busca uma solução que ninguém tentou.","A"],["Decide rápido e age.","T"],["Segue o procedimento e confere os dados.","L"],["Acalma as pessoas e divide as tarefas.","G"]]],
+  ["Você prefere ser reconhecido por:",[["Qualidade e confiabilidade do que faz.","L"],["Ser querido e respeitado pela equipe.","G"],["Ideias que mudaram a forma de trabalhar.","A"],["Resultados entregues.","T"]]],
+  ["Em reuniões, você normalmente:",[["Cuida para que todos possam falar.","G"],["Vai direto ao ponto.","T"],["Traz números, anotações e controles.","L"],["Propõe caminhos novos.","A"]]],
+  ["Ao receber uma meta difícil, você:",[["Vê uma oportunidade de inovar.","A"],["Pensa em como a equipe vai se sentir.","G"],["Aceita o desafio na hora.","T"],["Calcula se é viável e planeja cada passo.","L"]]],
+  ["Seu ponto de melhoria pode ser:",[["Impaciência.","T"],["Perder o foco nos detalhes.","A"],["Rigidez com regras.","L"],["Dificuldade de dizer não.","G"]]],
+  ["Seu ambiente de trabalho ideal tem:",[["Processos claros e bem definidos.","L"],["Liberdade para criar.","A"],["Equipe unida.","G"],["Desafios e autonomia.","T"]]],
+  ["Ao tomar uma decisão, você pesa mais:",[["As pessoas envolvidas.","G"],["Os fatos e os riscos.","L"],["O resultado.","T"],["O futuro e as possibilidades.","A"]]],
+  ["Quando algo dá errado, você:",[["Analisa a causa com calma.","L"],["Corrige rápido e segue em frente.","T"],["Repensa o jeito de fazer.","A"],["Conversa com os envolvidos.","G"]]],
+  ["Para você, um bom líder é quem:",[["Inspira com uma visão de futuro.","A"],["Organiza e dá o exemplo.","L"],["Cuida das pessoas.","G"],["Entrega resultado.","T"]]]
+];
+
+/* ---------- Estado ---------- */
+const params = new URLSearchParams(location.search);
+const codigo = (params.get("vaga")||"").toLowerCase().replace(/[^a-z0-9-]/g,"");
+const KEY = "crv-aval-"+codigo;
+let vaga = null;
+let st = {passo:"intro", dados:{nome:"",cidade:"",uf:"",telefone:"",email:"",consent:false}, disc:{}, an:{}, resp:{}, i:0};
+try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && s.passo!=="fim") st = Object.assign(st,s); }catch(e){}
+const salvar = ()=>{ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} };
+
+const app = document.getElementById("app");
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const UFS = "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split(" ");
+
+function progresso(){
+  const total = 1 + DISC.length + ANIMAIS.length + 1;
+  let feito = 0, txt = "Avaliação de Perfil";
+  if(st.passo==="dados"){feito=0;txt="Seus dados";}
+  if(st.passo==="disc"){feito=1+st.i;txt=`Parte 1 de 3 · ${st.i+1}/${DISC.length}`;}
+  if(st.passo==="animais"){feito=1+DISC.length+st.i;txt=`Parte 2 de 3 · ${st.i+1}/${ANIMAIS.length}`;}
+  if(st.passo==="perguntas"){feito=total-1;txt="Parte 3 de 3 · Perguntas da vaga";}
+  if(st.passo==="fim"){feito=total;txt="Concluído";}
+  document.getElementById("barra").style.width = (feito/total*100)+"%";
+  document.getElementById("etapaTxt").textContent = txt;
+}
+function ir(p,i=0){ st.passo=p; st.i=i; salvar(); render(); window.scrollTo(0,0); }
+
+function render(){
+  progresso();
+  const r = {intro, dados, disc, animais, perguntas, fim}[st.passo] || intro;
+  r();
+}
+
+function intro(){
+  app.innerHTML = `
+    <h1>${esc(vaga.cargo)}</h1>
+    <p class="sub">${vaga.local?esc(vaga.local)+" · ":""}Processo seletivo CRV Industrial</p>
+    <div class="cartao">
+      <h2>Como funciona</h2>
+      <ol class="lista-reg">
+        <li><b>Seus dados</b> para identificação.</li>
+        <li><b>Perfil comportamental</b>: 12 grupos de palavras.</li>
+        <li><b>Estilo de trabalho</b>: 12 situações do dia a dia.</li>
+        ${vaga.perguntas.length?`<li><b>Perguntas da vaga</b>: ${vaga.perguntas.length} perguntas abertas.</li>`:""}
+      </ol>
+      <p style="margin:0">Leva cerca de 15 minutos. Responda com sinceridade, <b>como você é</b>, e não como gostaria de ser. Não existe resposta certa ou errada.</p>
+      <p style="margin:12px 0 0;color:var(--suave);font-size:14px">Suas respostas vão direto para a equipe de Gestão de Pessoas. Não é preciso tirar print nem enviar nada pelo WhatsApp.</p>
+    </div>
+    <div class="acoes"><button class="prim" id="b">Começar</button></div>`;
+  document.getElementById("b").onclick = ()=>ir("dados");
+}
+
+function dados(){
+  const d = st.dados;
+  app.innerHTML = `
+    <h2>Seus dados</h2>
+    <p class="sub">Use o mesmo nome do seu currículo.</p>
+    <form id="f" class="cartao" novalidate>
+      <label for="nome">Nome completo</label>
+      <input type="text" id="nome" autocomplete="name" value="${esc(d.nome)}" required>
+      <div class="linha2">
+        <div><label for="cidade">Cidade onde mora</label><input type="text" id="cidade" autocomplete="address-level2" value="${esc(d.cidade)}"></div>
+        <div><label for="uf">UF</label><select id="uf"><option value=""></option>${UFS.map(u=>`<option ${d.uf===u?"selected":""}>${u}</option>`).join("")}</select></div>
+      </div>
+      <label for="telefone">WhatsApp</label>
+      <input type="tel" id="telefone" autocomplete="tel" placeholder="(34) 99999-9999" value="${esc(d.telefone)}">
+      <label for="email">E-mail <span style="font-weight:400;color:var(--suave)">(opcional)</span></label>
+      <input type="email" id="email" autocomplete="email" value="${esc(d.email)}">
+      <label class="check"><input type="checkbox" id="consent" ${d.consent?"checked":""}> Autorizo a CRV Industrial a usar estas respostas somente neste processo seletivo, conforme a LGPD.</label>
+      <div class="erro" id="err" hidden></div>
+    </form>
+    <div class="acoes"><button class="sec" id="v">Voltar</button><button class="prim" id="b">Continuar</button></div>`;
+  document.getElementById("v").onclick = ()=>ir("intro");
+  document.getElementById("b").onclick = ()=>{
+    const g = id=>document.getElementById(id);
+    Object.assign(d,{nome:g("nome").value.trim(),cidade:g("cidade").value.trim(),uf:g("uf").value,telefone:g("telefone").value.trim(),email:g("email").value.trim(),consent:g("consent").checked});
+    salvar();
+    const e = g("err");
+    if(d.nome.split(/\s+/).length<2){e.textContent="Informe seu nome completo (nome e sobrenome).";e.hidden=false;return;}
+    if(!d.cidade||!d.uf){e.textContent="Informe a cidade e o estado onde você mora.";e.hidden=false;return;}
+    if(d.telefone.replace(/\D/g,"").length<10){e.textContent="Informe um WhatsApp com DDD.";e.hidden=false;return;}
+    if(!d.consent){e.textContent="Para continuar, marque a autorização de uso das respostas.";e.hidden=false;return;}
+    ir("disc",0);
+  };
+}
+
+function disc(){
+  const i = st.i, g = DISC[i], sel = st.disc[i]||{};
+  app.innerHTML = `
+    <h2>Qual palavra mais combina com você?</h2>
+    <p class="sub">Grupo ${i+1} de ${DISC.length}</p>
+    ${i===0?`<div class="dica">Em cada grupo, marque <b>uma</b> palavra que <b>mais</b> te descreve (✓) e <b>uma</b> que <b>menos</b> te descreve (✕).</div>`:""}
+    <div class="disc-cab"><span>Palavra</span><span>Mais</span><span>Menos</span></div>
+    ${g.map(([p],k)=>`<div class="disc-l"><span class="pal">${esc(p)}</span>
+      <button class="op mais ${sel.mais===k?"on":""}" data-t="mais" data-k="${k}" aria-label="${esc(p)}: mais me descreve" aria-pressed="${sel.mais===k}">✓</button>
+      <button class="op menos ${sel.menos===k?"on":""}" data-t="menos" data-k="${k}" aria-label="${esc(p)}: menos me descreve" aria-pressed="${sel.menos===k}">✕</button></div>`).join("")}
+    <div class="erro" id="err" hidden></div>
+    <div class="acoes"><button class="sec" id="v">Voltar</button><button class="prim" id="b" ${sel.mais==null||sel.menos==null?"disabled":""}>Próximo</button></div>`;
+  app.querySelectorAll(".op").forEach(b=>b.onclick=()=>{
+    const t=b.dataset.t,k=+b.dataset.k,o=t==="mais"?"menos":"mais";
+    const s = st.disc[i] = st.disc[i]||{};
+    s[t]=k; if(s[o]===k) delete s[o];
+    salvar(); disc();
+  });
+  document.getElementById("v").onclick = ()=> i? ir("disc",i-1) : ir("dados");
+  document.getElementById("b").onclick = ()=> i<DISC.length-1 ? ir("disc",i+1) : ir("animais",0);
+}
+
+function animais(){
+  const i = st.i, [q,ops] = ANIMAIS[i];
+  app.innerHTML = `
+    <h2>${esc(q)}</h2>
+    <p class="sub">Situação ${i+1} de ${ANIMAIS.length} · escolha a opção mais parecida com você</p>
+    ${ops.map(([t],k)=>`<button class="alt ${st.an[i]===k?"on":""}" data-k="${k}" aria-pressed="${st.an[i]===k}">${esc(t)}</button>`).join("")}
+    <div class="acoes"><button class="sec" id="v">Voltar</button></div>`;
+  app.querySelectorAll(".alt").forEach(b=>b.onclick=()=>{
+    st.an[i]=+b.dataset.k; salvar();
+    setTimeout(()=> i<ANIMAIS.length-1 ? ir("animais",i+1) : (vaga.perguntas.length?ir("perguntas"):enviar()), 150);
+    b.classList.add("on");
+  });
+  document.getElementById("v").onclick = ()=> i? ir("animais",i-1) : ir("disc",DISC.length-1);
+}
+
+function perguntas(){
+  app.innerHTML = `
+    <h2>Perguntas da vaga</h2>
+    <p class="sub">Responda com suas palavras. Exemplos concretos ajudam muito na avaliação.</p>
+    <div class="cartao">
+    ${vaga.perguntas.map((p,k)=>`<div class="perg"><label for="p${k}"><span class="num">${k+1}.</span> ${esc(p)}</label><textarea id="p${k}" maxlength="3000">${esc(st.resp[k]||"")}</textarea></div>`).join("")}
+    </div>
+    <div class="erro" id="err" hidden></div>
+    <div class="acoes"><button class="sec" id="v">Voltar</button><button class="prim" id="b">Enviar respostas</button></div>`;
+  vaga.perguntas.forEach((_,k)=>document.getElementById("p"+k).oninput=e=>{st.resp[k]=e.target.value;salvar();});
+  document.getElementById("v").onclick = ()=>ir("animais",ANIMAIS.length-1);
+  document.getElementById("b").onclick = ()=>{
+    const falta = vaga.perguntas.findIndex((_,k)=>!(st.resp[k]||"").trim());
+    if(falta>=0){const e=document.getElementById("err");e.textContent=`Responda a pergunta ${falta+1} antes de enviar.`;e.hidden=false;document.getElementById("p"+falta).focus();return;}
+    enviar();
+  };
+}
+
+function calcular(){
+  const mais={D:0,I:0,S:0,C:0}, menos={D:0,I:0,S:0,C:0};
+  DISC.forEach((g,i)=>{const s=st.disc[i]; mais[g[s.mais][1]]++; menos[g[s.menos][1]]++;});
+  const disc={}; for(const f of "DISC"){ disc[f]=Math.round(((mais[f]-menos[f])+DISC.length)/(2*DISC.length)*100); }
+  disc.mais=mais; disc.menos=menos;
+  const cont={T:0,G:0,L:0,A:0};
+  ANIMAIS.forEach(([,ops],i)=>cont[ops[st.an[i]][1]]++);
+  const pct=k=>Math.round(cont[k]/ANIMAIS.length*100);
+  const animais={tubarao:pct("T"),gato:pct("G"),lobo:pct("L"),aguia:pct("A"),contagem:cont};
+  return {disc,animais};
+}
+
+async function enviar(){
+  const btn = document.getElementById("b"); if(btn){btn.disabled=true;btn.textContent="Enviando…";}
+  const {disc,animais} = calcular();
+  const d = st.dados;
+  const corpo = {
+    vaga_id:vaga.id, nome:d.nome, cidade:d.cidade, uf:d.uf, telefone:d.telefone, email:d.email||null,
+    disc, animais, consentimento:true,
+    respostas: vaga.perguntas.map((p,k)=>({pergunta:p,resposta:(st.resp[k]||"").trim()}))
+  };
+  try{
+    const r = await fetch(SUPABASE_URL+"/rest/v1/rs_avaliacoes",{method:"POST",headers:{...H,Prefer:"return=minimal"},body:JSON.stringify(corpo)});
+    if(!r.ok) throw new Error(r.status);
+    st.passo="fim"; try{localStorage.removeItem(KEY);}catch(e){}
+    render();
+  }catch(e){
+    if(st.passo!=="perguntas"){ ir("perguntas"); }
+    const el=document.getElementById("err");
+    if(el){el.textContent="Não foi possível enviar. Verifique sua internet e toque em Enviar novamente. Suas respostas continuam salvas neste aparelho.";el.hidden=false;}
+    const b=document.getElementById("b"); if(b){b.disabled=false;b.textContent="Enviar respostas";}
+  }
+}
+
+function fim(){
+  const nome = (st.dados.nome||"").split(" ")[0];
+  app.innerHTML = `<div class="fim"><div class="selo">✓</div>
+    <h1>Obrigado${nome?", "+esc(nome):""}!</h1>
+    <p class="sub">Suas respostas foram enviadas para a equipe de Gestão de Pessoas da CRV Industrial. Entraremos em contato pelo WhatsApp informado.</p>
+    <p style="color:var(--suave);font-size:14px">Você já pode fechar esta página.</p></div>`;
+}
+
+async function listarVagas(){
+  try{
+    const r = await fetch(SUPABASE_URL+"/rest/v1/rs_vagas?select=codigo,cargo,local&ativa=eq.true&order=cargo",{headers:H});
+    const vs = await r.json();
+    app.innerHTML = `<h1>Avaliação de Perfil</h1><p class="sub">Escolha a vaga para a qual você está participando.</p>
+      <div class="vagas">${vs.map(v=>`<a href="?vaga=${encodeURIComponent(v.codigo)}">${esc(v.cargo)}<small>${esc(v.local||"")}</small></a>`).join("")||"<p>Nenhuma vaga aberta no momento.</p>"}</div>`;
+  }catch(e){ app.innerHTML = `<p class="erro">Não foi possível carregar as vagas. Verifique sua internet e recarregue a página.</p>`; }
+}
+
+(async function iniciar(){
+  if(!codigo) return listarVagas();
+  try{
+    const r = await fetch(SUPABASE_URL+"/rest/v1/rs_vagas?select=id,codigo,cargo,local,perguntas&ativa=eq.true&codigo=eq."+encodeURIComponent(codigo),{headers:H});
+    const vs = await r.json();
+    if(!Array.isArray(vs)||!vs.length) { app.innerHTML = `<h1>Link encerrado</h1><p class="sub">Esta vaga não está mais recebendo avaliações. Fale com a equipe de Gestão de Pessoas da CRV Industrial.</p>`; return; }
+    vaga = vs[0]; vaga.perguntas = Array.isArray(vaga.perguntas)?vaga.perguntas:[];
+    render();
+  }catch(e){ app.innerHTML = `<p class="erro">Não foi possível carregar a avaliação. Verifique sua internet e recarregue a página.</p>`; }
+})();
+</script>
+</body>
+</html>
